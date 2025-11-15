@@ -1,17 +1,16 @@
 const express = require('express');
 const nodemailer = require('nodemailer');
-const cors = require('cors'); // Necessário para permitir requisições do seu frontend
+const cors = require('cors');
 
 const app = express();
-const PORT = 3001; // Porta do seu backend (diferente da porta do React)
+const PORT = 3001; 
 
-// Middlewares
-app.use(cors()); // Permite requisições de outras origens (como o React)
-app.use(express.json()); // Permite que o Express leia dados JSON no corpo da requisição
 
-// ⚠️ Use variáveis de ambiente para credenciais em produção!
+app.use(cors()); 
+app.use(express.json()); 
+
 const APP_EMAIL = "leos13790@gmail.com";
-const APP_PASSWORD = "kate zfhh xnno axii"; // Sua senha de app
+const APP_PASSWORD = "kate zfhh xnno axii";
 
 // Configuração do Nodemailer
 const transport = nodemailer.createTransport({
@@ -24,11 +23,9 @@ const transport = nodemailer.createTransport({
     }
 });
 
-// Rota para receber os dados do formulário e enviar o e-mail
 app.post('/send-reservation', async (req, res) => {
     const { name, email, phone, date, time, people, message } = req.body;
 
-    // Constrói o corpo do e-mail com os dados recebidos
     const mailContent = `
         <h1>Nova Reserva de Mesa</h1>
         <p><strong>Nome:</strong> ${name}</p>
@@ -45,7 +42,7 @@ app.post('/send-reservation', async (req, res) => {
     try {
         await transport.sendMail({
             from: `Reserva Aurora Gastrô <${APP_EMAIL}>`,
-            to: APP_EMAIL, // E-mail para onde as reservas serão enviadas
+            to: APP_EMAIL, 
             subject: `NOVA RESERVA de ${name}`,
             html: mailContent,
             text: `Nova Reserva de Mesa por ${name}. Data: ${date}, Horário: ${time}`
